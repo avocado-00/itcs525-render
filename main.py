@@ -9,8 +9,8 @@ def database_url() -> str:
     if not url:
         raise RuntimeError("DATABASE_URL must be set before starting the application.")
     # Accept Render's legacy postgres:// form with SQLAlchemy 2.
-    if url.startswith("postgres://"):
-        url = "postgresql://" + url[len("postgres://"):]
+    if url.startswith(("postgres://", "postgresql://")):
+        url = "postgresql+psycopg2://" + url.split("://", 1)[1]
     return url
 
 

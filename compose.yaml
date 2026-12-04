@@ -1,0 +1,31 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "34242:5000"
+    volumes:
+      - .:/app
+    environment:
+      APP_ENV: dev
+      DATABASE_URL: postgresql://appuser:password@database:5432/appdb
+    depends_on:
+      database:
+        condition: service_healthy
+  database:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: appdb
+    ports:
+      - "127.0.0.1:54242:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser -d appdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  dbdata:

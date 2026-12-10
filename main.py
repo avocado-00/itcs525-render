@@ -4,6 +4,9 @@ from fastapi import FastAPI
 from sqlmodel import create_engine, text
 
 
+WELCOME_MESSAGE = "FastAPI + PostgreSQL running!"
+
+
 def database_url() -> str:
     url = os.getenv("DATABASE_URL")
     if not url:
@@ -20,7 +23,7 @@ app = FastAPI(title="ITCS525 Render Lab — Aye Myo Myat (6837919)")
 
 @app.get("/")
 def read_root():
-    return {"message": "FastAPI + PostgreSQL running!"}
+    return {"message": WELCOME_MESSAGE}
 
 
 @app.get("/test-db")
